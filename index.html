@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visual Panel Mock</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: #000000;
+    color: #ffffff;
+    font-family: system-ui, -apple-system, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .panel {
+    width: 100%;
+    max-width: 340px;
+    background: #000000;
+    border: 1px solid #1d4ed8;
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 0 24px rgba(29, 78, 216, 0.35);
+  }
+  .title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #60a5fa;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .tag {
+    font-size: 10px;
+    color: #93c5fd;
+    border: 1px solid #1e3a8a;
+    padding: 2px 6px;
+    border-radius: 6px;
+  }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    margin-bottom: 10px;
+    border: 1px solid #172554;
+    border-radius: 10px;
+    background: #030712;
+  }
+  .status {
+    margin-top: 12px;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #1e3a8a;
+    font-size: 12px;
+    color: #93c5fd;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+  <div class="panel">
+    <div class="title">
+      <span>UI MOCKUP</span>
+      <span class="tag">DEMO ONLY</span>
+    </div>
+    <div class="row">
+      <span>Aimbot Visual</span>
+      <input type="checkbox" id="aimToggle" onchange="renderState()">
+    </div>
+    <div class="row">
+      <span>Streamer Mode</span>
+      <input type="checkbox" id="streamToggle" onchange="renderState()">
+    </div>
+    <div class="status" id="statusBox">State: Idle (Visual Only)</div>
+  </div>
+
+  <script>
+    function renderState() {
+      const aim = document.getElementById('aimToggle').checked;
+      const stream = document.getElementById('streamToggle').checked;
+      const box = document.getElementById('statusBox');
+      if (stream) {
+        box.textContent = 'State: Streamer Overlay Hidden (Mock)';
+      } else if (aim) {
+        box.textContent = 'State: Aimbot Indicator On (Mock)';
+      } else {
+        box.textContent = 'State: Idle (Visual Only)';
+      }
+    }
+  </script>
+</body>
+  </html>
+        
